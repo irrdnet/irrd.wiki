@@ -13,3 +13,5 @@ LACNIC generates a RPSL formatted dump from the myLACNIC environment which is im
 IRRd v4.1.x (currently in beta, pending additional testing)
 
 ## Testing correct functioning
+
+XXX TODO: document what tests we use to conclude the service works correctly
