@@ -10,6 +10,6 @@ LACNIC generates a RPSL formatted dump from the myLACNIC environment which is im
  
 ## Software used
 
-IRRd v4.1.x 
+IRRd v4.1.x (currently in beta, pending additional testing)
 
 ## Testing correct functioning
