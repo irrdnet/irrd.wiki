@@ -10,7 +10,7 @@ When reporting, include:
 * The OS, IRRD, Python, PostgreSQL and Redis versions you are running.
 * The specifications of the server (memory, CPU cores).
 * Your settings, particularly the number of workers configured.
-* Your typical load. Are you mirroring most of the other IRRs? Are you only querying it with your own tool once a day? Authoritative changes?
+* Your typical load. Are you mirroring most of the other IRRs? Are you only querying it with your own tool once a day? Authoritative changes? If you know of large query spikes, are these each on separate connections, or few connections that get many queries?
 * Whether clients connect directly to your IRRD instance, or you have any kind of active networking devices in front, like an IDS, that may interfere with the connection.
 * Any correlations you suspect based on the usage or other parameters of your instance.
 
