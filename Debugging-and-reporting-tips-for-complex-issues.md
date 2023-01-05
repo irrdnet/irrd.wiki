@@ -24,13 +24,15 @@ When reporting, include:
 
 ## Inspection of the troubled state
 
-While the instance is in a broken or troubled state, start by looking at resource usage. For overall system stats, `vmstat` is probably your best tool, use 5-10 seconds `-w` to get some reasonable averages. Also use `top` or variants to see specific process stats. Some things to look for:
+While the instance is in a broken or troubled state, start by looking at resource usage. For overall system stats, `vmstat` is probably your best tool, use `-w` at 5 to10 seconds to get some reasonable averages. Also use `top` or variants to see specific process stats. Some things to look for:
 
 * Is the system swapping in and out a lot (`si`, `so`)? That almost certainly means you are low on memory. Using swap in itself is not always an issue.
 * What is CPU time spent on? Is it mostly IO wait? User? Is the CPU mostly idle? This doesn’t tell you much in itself, but is an important hint for debugging.
 
-Socket state is another good hint: inspect it with `ss -itape src :43`. Are there many open connections? What state are they in?
+Socket state is another good hint: inspect it for whois with `ss -itape src :43`. Are there many open connections? What state are they in?
 
-While it can be a firehose, `strace` can be a great inspection tool. Run it with `-p {pid} -s 1000 -tt -yy` so that we log full strings, include timestamps and information about file descriptors. Check closely which process you are monitoring - IRRD has many processes and only some process user queries.
+From 4.3 onwards, IRRd processes will log a traceback when receiving a SIGUSR1. This is a snapshot, but will tell you what a certain process is currently doing or waiting for.
+
+While it can be a firehose, `strace` can be a great inspection tool as it shows all system calls. Run it with `-p {pid} -s 1000 -tt -yy` so that we log full strings, include timestamps and information about file descriptors. Check closely which process you are monitoring - IRRD has many processes and only some process user queries.
 
 Redis is rarely involved in issues, as IRRD currently uses it to aggregate and transfer preloaded data. This data is then kept in memory - user queries are not passed to Redis. However, if you suspect it could be involved, you can monitor it with `redis-cli monitor`.
