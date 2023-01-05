@@ -1,3 +1,5 @@
 Welcome to the irrd wiki!
 
+[[Debugging and reporting tips for complex issues]]
+
 [[LACNIC Case Study]]
